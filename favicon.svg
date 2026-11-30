@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="9" fill="#a52a22"/>
+  <rect x="7" y="7" width="50" height="50" fill="none" stroke="#f2e9d8" stroke-width="1.5" opacity=".55"/>
+  <text x="32" y="46" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="37" fill="#f6ecda">味</text>
+</svg>

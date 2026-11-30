@@ -1,0 +1,287 @@
+/* ==========================================================================
+   English edition — typography & layout layer
+   Loaded only by *-en pages, after styles.css and pbl.css.
+   The Chinese originals and their styles stay untouched.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap");
+
+:root{
+  /* Cormorant for display / labels, Spectral for reading text */
+  --serif:"Cormorant Garamond","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --sans:"Spectral","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --en:"Cormorant Garamond","Spectral",Georgia,serif;
+}
+
+body{
+  font-family:var(--sans);
+  line-height:1.7;
+}
+
+/* --- Chinese first-line indents do not belong in English ---------------- */
+.section-intro,
+.hero-desc,
+.origin-lead > p,
+.cp-lead,
+.rn-body p,
+.step p:not(.step-en),
+.reflection-ack,
+.jg-intro p,
+.jg-cap-text{
+  text-indent:0;
+}
+
+/* --- display type ------------------------------------------------------- */
+h1,h2,h3,h4{font-weight:600}
+
+.brand-text strong{
+  font-family:var(--en);
+  font-size:19px;
+  font-weight:600;
+  letter-spacing:.04em;
+}
+.brand-text small{font-size:8px;letter-spacing:.24em}
+
+.hero-title{
+  font-weight:500;
+  letter-spacing:.005em;
+  line-height:1.02;
+}
+.hero-title .red::after{display:none}
+.hero-title .dot{
+  font-size:.3em;
+  vertical-align:.06em;
+  margin-left:.04em;
+}
+.hero-kicker{letter-spacing:.06em}
+.hero-desc{max-width:566px;line-height:1.85}
+.hero-meta dd{font-size:12.5px}
+.hero-side{
+  font-size:9.5px;
+  letter-spacing:.42em;
+}
+.orbit-cuisines{font-family:var(--en)}
+.orbit-text{letter-spacing:4.6px}
+
+.section-head h2{
+  font-weight:600;
+  font-size:clamp(30px,3.9vw,48px);
+  letter-spacing:.005em;
+  line-height:1.16;
+}
+.section-intro{line-height:1.85}
+.origin-lead{line-height:1.9}
+.origin-question q{font-family:var(--serif);font-size:clamp(18px,2vw,24px)}
+
+/* Hand-brushed accent lines become Cormorant italic in English: readable at
+   sentence length, still warm. (The Chinese seals keep Ma Shan Zheng.) */
+.origin-quote p{
+  font-family:var(--en);
+  font-style:italic;
+  font-weight:500;
+  font-size:clamp(21px,2.4vw,30px);
+  letter-spacing:.01em;
+  line-height:1.45;
+  white-space:normal;
+}
+.artifact-sub{
+  font-family:var(--en);
+  font-style:italic;
+  font-weight:500;
+  font-size:clamp(17px,1.8vw,21px);
+  letter-spacing:.02em;
+  line-height:1.5;
+}
+.field-note p{
+  font-family:var(--en);
+  font-style:italic;
+  font-weight:500;
+  font-size:clamp(21px,2.4vw,30px);
+  letter-spacing:.01em;
+  line-height:1.5;
+}
+.results-closing p{
+  font-family:var(--en);
+  font-style:italic;
+  font-weight:500;
+  font-size:clamp(21px,2.3vw,30px);
+  letter-spacing:.01em;
+}
+.rpt-ch-no,
+.rpt-chapter-no{
+  font-family:var(--serif);
+  font-weight:600;
+}
+.artifact-copy h3{font-size:clamp(29px,3.3vw,42px);letter-spacing:.01em}
+
+.cp-heading h3{font-weight:600;letter-spacing:.01em}
+.rn-body h4{letter-spacing:.01em}
+.step h3{letter-spacing:.01em}
+.findings h3{letter-spacing:.01em}
+.reflection-quote{font-weight:500;line-height:1.6}
+.results-closing p{font-weight:500}
+
+/* faint background watermarks: single words replace the Chinese glyphs.
+   NOTE: the corresponding rules in styles.css are corrupted at the source
+   (their `content:"..."` strings are unterminated, so the whole declaration
+   block is dropped by the CSS parser). These rules therefore restate the full
+   positioning, otherwise the pseudo-elements would become in-flow boxes and
+   destroy the layout. */
+.hero::before{
+  content:"TASTE";position:absolute;right:-4%;top:4%;
+  font-family:var(--serif);font-weight:900;font-size:clamp(170px,26vw,380px);
+  line-height:1;color:rgba(88,63,35,.035);pointer-events:none;user-select:none;
+}
+.origin::before{
+  content:"LAND";position:absolute;right:-50px;top:70px;
+  font-family:var(--serif);font-weight:900;font-size:clamp(190px,26vw,360px);
+  line-height:1;color:rgba(88,63,35,.045);pointer-events:none;user-select:none;
+}
+.cuisines::after{
+  content:"FLAVOR";position:absolute;right:-20px;bottom:-100px;
+  font-family:var(--serif);font-weight:900;font-size:clamp(150px,22vw,300px);
+  line-height:1;color:rgba(242,233,216,.028);pointer-events:none;user-select:none;
+}
+.artifacts::before{
+  content:"DRAW";position:absolute;left:-40px;bottom:-90px;
+  font-family:var(--serif);font-weight:900;font-size:clamp(190px,26vw,360px);
+  line-height:1;color:rgba(88,63,35,.04);pointer-events:none;user-select:none;
+}
+.journey::before{
+  content:"WALK";position:absolute;right:-40px;top:110px;
+  font-family:var(--serif);font-weight:900;font-size:clamp(180px,24vw,340px);
+  line-height:1;color:rgba(88,63,35,.04);pointer-events:none;user-select:none;
+}
+.results::after{
+  content:"GAIN";position:absolute;left:-50px;bottom:-110px;
+  font-family:var(--serif);font-weight:900;font-size:clamp(200px,28vw,400px);
+  line-height:1;color:rgba(242,233,216,.026);pointer-events:none;user-select:none;
+}
+.reflection::before{
+  content:"\201C";position:absolute;top:-8px;right:18px;
+  font-family:var(--en);font-size:150px;line-height:1;
+  color:rgba(216,187,136,.1);pointer-events:none;
+}
+.reports::before{content:"FIVE";font-size:clamp(180px,28vw,400px)}
+
+.footer-wordmark{
+  font-family:var(--en);
+  font-weight:500;
+  font-size:clamp(30px,8vw,120px);
+  letter-spacing:.08em;
+}
+
+/* --- language switch ---------------------------------------------------- */
+.lang-switch{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--en);
+  font-size:11px;
+  letter-spacing:.14em;
+  line-height:1;
+  padding:6px 9px;
+  color:var(--muted);
+  border:1px solid var(--line-strong);
+  border-radius:2px;
+  white-space:nowrap;
+  transition:color .3s,border-color .3s,background .3s;
+}
+.lang-switch:hover{
+  color:var(--red);
+  border-color:var(--red);
+  background:rgba(255,255,255,.32);
+}
+.site-header .lang-switch{margin-left:4px}
+.rpt-bar .lang-switch{
+  padding:6px 8px;
+  font-size:10px;
+  letter-spacing:.1em;
+}
+.site-footer .lang-switch{
+  font-size:10px;
+  padding:6px 9px;
+  color:rgba(242,233,216,.55);
+  border-color:rgba(242,233,216,.22);
+}
+.site-footer .lang-switch:hover{
+  color:var(--gold-light);
+  border-color:var(--gold-light);
+  background:rgba(255,255,255,.05);
+}
+
+/* --- report pages ------------------------------------------------------- */
+.rpt-hero-title{
+  letter-spacing:.015em;
+  gap:2px 18px;
+}
+.rpt-hero-name{
+  font-size:clamp(41px,5.6vw,76px);
+  font-weight:600;
+}
+.rpt-hero-name::after{bottom:.04em}
+.rpt-hero-sub{
+  font-family:var(--en);
+  font-size:clamp(18px,2.1vw,25px);
+  font-weight:500;
+  letter-spacing:.04em;
+}
+.rpt-hero-lead{
+  line-height:1.7;
+  letter-spacing:.02em;
+}
+.rpt-hero-facts dd{font-size:12.5px}
+.rpt-label{letter-spacing:.2em}
+.rpt-label em{letter-spacing:.24em}
+.rpt-brief-lead{line-height:1.8;letter-spacing:.01em}
+.rpt-brief-points span{line-height:1.75}
+.rpt-chapter-head h2{font-weight:600;letter-spacing:.01em}
+.slide-title{font-weight:600;letter-spacing:.01em;line-height:1.35}
+.slide-text > p{line-height:1.85;letter-spacing:.01em}
+.slide-note summary{letter-spacing:.02em}
+.rpt-closing p{line-height:1.85}
+.rpt-footer p{letter-spacing:.04em}
+
+@media (max-width:1120px){
+  .rpt-switch a{padding:6px 7px;font-size:10.5px}
+}
+
+/* --- small-screen refinements ------------------------------------------ */
+@media (max-width:760px){
+  .brand-text strong{font-size:17px}
+  .hero-title{letter-spacing:0}
+  .lang-switch{padding:5px 8px}
+}
+
+/* --- English strings are wider than Chinese: keep the chrome on one line -- */
+
+/* Header: compact nav before it drops into the mobile drawer. */
+.header-meta{font-size:9px;letter-spacing:.14em}
+
+@media (min-width:761px) and (max-width:1100px){
+  .site-header .lang-switch{display:none}
+}
+
+@media (max-width:900px){
+  .nav{gap:14px}
+  .nav a{font-size:11px;letter-spacing:.05em}
+  .brand-text strong{font-size:15px}
+}
+
+/* Report bar: drop the secondary labels before the five English switches
+   start colliding on medium screens. */
+@media (max-width:1320px){
+  .rpt-bar-title span{display:none}
+}
+
+@media (max-width:1100px){
+  .rpt-bar-title{display:none}
+}
+
+@media (max-width:1000px){
+  .rpt-bar{gap:14px}
+  .rpt-switch a{padding:5px 7px;font-size:10px;letter-spacing:.06em}
+  .rpt-back{font-size:10.5px;letter-spacing:.08em}
+}
+
